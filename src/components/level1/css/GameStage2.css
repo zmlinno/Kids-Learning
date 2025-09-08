@@ -1,0 +1,47 @@
+.game-container {
+  text-align: center;
+  padding: 30px;
+  font-family: "Comic Sans MS", "幼圆", sans-serif;
+  background: linear-gradient(to bottom right, #f5fffa, #e0ffff);
+  min-height: 100vh;
+}
+
+.title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: green;
+}
+
+.image {
+  width: 200px;
+  height: auto;
+  margin: 20px auto;
+}
+
+.word-options {
+  margin-top: 20px;
+}
+
+.word-btn {
+  margin: 8px;
+  padding: 10px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background-color: #87ceeb;
+  color: white;
+  cursor: pointer;
+}
+
+.result {
+  font-size: 22px;
+  color: orangered;
+  margin-top: 15px;
+}
+
+.next-arrow {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 32px;
+}
