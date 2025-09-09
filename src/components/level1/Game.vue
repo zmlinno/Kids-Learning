@@ -1,5 +1,4 @@
-import './css/GameStage2.css'
-import stageData from './js/GameStage2.js'
+
 <template>
   <div class="game-container">
     <h2 class="title">제 {{ stageId }} 단계 - 단어 맞추기</h2>

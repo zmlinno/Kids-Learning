@@ -69,7 +69,7 @@ export default
 
 .beginner
 {
-    background-color: #90ee90;;
+    background-color: #90ee90;
 }
 
 .intermediate
@@ -77,7 +77,7 @@ export default
     background-color: #ffa500;
 }
 
-.addvanced
+.advanced
 {
     background-color: #4682b4;
 }
