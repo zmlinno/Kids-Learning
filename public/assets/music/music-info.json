@@ -1,0 +1,25 @@
+{
+  "description": "儿童友好的背景音乐文件",
+  "files": [
+    {
+      "name": "happy-korean-learning.mp3",
+      "description": "快乐的韩语学习背景音乐 - 轻快、愉悦的旋律",
+      "duration": "2分钟循环",
+      "style": "轻音乐，适合学习环境"
+    },
+    {
+      "name": "children-playground.mp3",
+      "description": "儿童乐园背景音乐 - 活泼、有趣的音效",
+      "duration": "1.5分钟循环",
+      "style": "游戏音乐，充满活力"
+    },
+    {
+      "name": "study-time.mp3",
+      "description": "学习时光背景音乐 - 安静、专注的旋律",
+      "duration": "3分钟循环",
+      "style": "学习音乐，帮助集中注意力"
+    }
+  ],
+  "usage": "这些音乐文件应该放在 public/assets/music/ 目录下",
+  "note": "由于版权问题，这里只提供文件说明，实际音乐文件需要从合法渠道获取"
+}

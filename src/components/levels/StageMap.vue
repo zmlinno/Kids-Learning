@@ -62,7 +62,7 @@ export default {
 .map-container {
     background: linear-gradient(to bottom right, #f0fff0, #e0ffff);
     min-height: 100vh;
-    padding: 40px 20px;
+    padding: 100px 20px 40px 20px; /* 顶部留出导航栏空间 */
     font-family: "幼圆", "Comic Sans MS", sans-serif;
     text-align: center;
 }

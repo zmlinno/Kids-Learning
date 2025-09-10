@@ -1,48 +1,64 @@
 <template>
   <div class="game-container">
-    <h2 class="title">{{ getStageTitle() }}</h2>
+    <!-- 中级关卡使用连线游戏 -->
+    <MatchingGame v-if="isIntermediateLevel()" />
+    
+    <!-- 高级关卡使用句子构建游戏 -->
+    <SentenceBuilder v-else-if="isAdvancedLevel()" />
+    
+    <!-- 其他关卡使用原来的游戏模式 -->
+    <div v-else>
+      <h2 class="title">{{ getStageTitle() }}</h2>
 
-    <img class="image" :src="imageUrl" alt="quiz" />
+      <img class="image" :src="imageUrl" alt="quiz" />
 
-    <div class="word-options">
-      <button
-        v-for="word in words"
-        :key="word"
-        @click="checkAnswer(word)"
-        class="word-btn"
-        :disabled="gameCompleted"
-      >
-        {{ word }}
-      </button>
-    </div>
-
-    <div v-if="result" class="result">
-      {{ result }}
-      <button v-if="showSpeaker" @click="speak(correctWord)" class="speaker-btn">
-        🔊
-      </button>
-      <div class="navigation-buttons" v-if="gameCompleted">
-        <router-link
-          v-if="hasNextStage()"
-          :to="getNextStageRoute()"
-          class="next-btn"
+      <div class="word-options">
+        <button
+          v-for="word in words"
+          :key="word"
+          @click="checkAnswer(word)"
+          class="word-btn"
+          :disabled="gameCompleted"
         >
-          下一关 ➡️
-        </router-link>
-        <router-link
-          :to="getBackToMapRoute()"
-          class="back-btn"
-        >
-          返回地图
-        </router-link>
+          {{ word }}
+        </button>
+      </div>
+
+      <div v-if="result" class="result">
+        {{ result }}
+        <button v-if="showSpeaker" @click="speak(correctWord)" class="speaker-btn">
+          🔊
+        </button>
+        <div class="navigation-buttons" v-if="gameCompleted">
+          <router-link
+            v-if="hasNextStage()"
+            :to="getNextStageRoute()"
+            class="next-btn"
+          >
+            下一关 ➡️
+          </router-link>
+          <router-link
+            :to="getBackToMapRoute()"
+            class="back-btn"
+          >
+            返回地图
+          </router-link>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import MatchingGame from './MatchingGame.vue';
+import SentenceBuilder from './SentenceBuilder.vue';
+
 export default {
   name: "GameStage",
+  components: {
+    MatchingGame,
+    SentenceBuilder
+  },
   data() {
     return {
       levelId: 1,
@@ -69,6 +85,18 @@ export default {
     }
   },
   methods: {
+    isIntermediateLevel() {
+      // 中级关卡是levelId 7-12 (对应中级第1-6大关)
+      const level = parseInt(this.levelId);
+      return level >= 7 && level <= 12;
+    },
+    
+    isAdvancedLevel() {
+      // 高级关卡是levelId 13-20 (对应高级第1-8大关)
+      const level = parseInt(this.levelId);
+      return level >= 13 && level <= 20;
+    },
+    
     getStageTitle() {
       const level = parseInt(this.levelId);
       const stage = parseInt(this.stageId);
@@ -208,7 +236,7 @@ export default {
 <style scoped>
 .game-container {
   text-align: center;
-  padding: 30px;
+  padding: 100px 30px 30px 30px; /* 顶部留出导航栏空间 */
   font-family: "Comic Sans MS", "幼圆", sans-serif;
   background: linear-gradient(to bottom right, #f5fffa, #e0ffff);
   min-height: 100vh;

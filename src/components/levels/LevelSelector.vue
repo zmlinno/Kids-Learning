@@ -52,7 +52,7 @@ export default {
     min-height: 100vh;
     background: linear-gradient(to bottom right, #fff5e1, #ffe0f0);
     font-family: "Comic Sans MS", "幼圆", sans-serif;
-    padding: 20px;
+    padding: 80px 20px 20px 20px; /* 顶部留出导航栏空间 */
 }
 
 .title {

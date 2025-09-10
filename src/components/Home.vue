@@ -27,6 +27,7 @@ export default
     min-height: 100vh;
     background:linear-gradient(135deg,#fdfcfb,#e2d1c3);
     font-family: "Comic Sans MS", "유치원", sans-serif;
+    padding-top: 0; /* 首页不需要顶部间距 */
 }
 
 
